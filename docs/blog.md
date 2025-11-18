@@ -133,16 +133,9 @@ class RedissonConfig {
 }
 ```
 
-**왜 이렇게 설계했나?**
-- 하드코딩 대신 `@Value`로 외부 설정을 주입받도록 함
-- 테스트 환경에서는 다른 포트(6370)를 사용하고, 운영 환경에서는 실제 Redis 주소를 사용
-- `ConnectionPoolSize`와 `ConnectionMinimumIdleSize`를 적절히 설정해서 커넥션 재사용
-
-처음에는 `setAddress("redis://localhost:6379")`로 하드코딩했다가, 테스트에서 임베디드 Redis를 6370 포트로 띄우는데 계속 6379로 연결하려고 해서 삽질했다. 이 부분 때문에 한참 헤맸다.
-
 ### application.yml (메인)
 
-```yaml
+```
 spring:
   application:
     name: demo
@@ -170,7 +163,7 @@ logging:
 
 ### application.yml (테스트)
 
-```yaml
+```
 spring:
   data:
     redis:
@@ -745,11 +738,17 @@ fun testConcurrency_WithRetryLock_Success() {
 
 ### 실제 테스트 로그
 
-테스트를 실행하면 이런 로그가 찍힌다:
+테스트를 실행하면 이런 로그가 찍힌다
+
+
+![이미지](/blog/2025-11-19/9e683315-cd3a-4e64-b5f4-d05eee9194c8.png)
+
+![이미지](/blog/2025-11-19/518118b9-9489-4066-a98e-6dabc500472c.png)
+
+![이미지](/blog/2025-11-19/47e9b5b1-858e-4003-ad6b-9577466630aa.png)
 
 
 
-100개 요청이 모두 성공하고, 재고가 정확히 0이 되는 걸 확인할 수 있다.
 ㅤ
 ㅤ
 ## 10. Retry 로직 구현
