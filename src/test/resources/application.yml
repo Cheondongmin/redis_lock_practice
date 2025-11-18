@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: demo
+
+  # H2 Database 설정
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  # JPA 설정
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+
+  # Redis 설정 (테스트용 - DynamicPropertySource로 오버라이드됨)
+  data:
+    redis:
+      host: localhost
+      port: 6370
+
+# Logging 설정
+logging:
+  level:
+    com.example.demo: DEBUG
+    org.redisson: DEBUG
